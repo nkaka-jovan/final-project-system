@@ -1,0 +1,242 @@
+<%- include('partials/header') %>
+
+<!-- Compact Hero with Interactive Photo Switcher -->
+<section class="rp-hero mb-4">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-6">
+      <span class="badge bg-light text-dark mb-2 px-3 py-1 rounded-pill fw-semibold">
+        <i class="bi bi-mortarboard-fill text-primary me-1"></i>RP Musanze College
+      </span>
+      <h1 class="h2 fw-bold mb-2">Final Year Project Portal</h1>
+      <p class="lead mb-3">
+        Check topic originality, submit proposals, and collaborate with supervisors.
+      </p>
+
+      <div class="d-flex flex-wrap gap-2">
+        <% if (!currentUser) { %>
+          <a href="/register" class="btn btn-light fw-semibold px-3 py-2 text-primary">
+            <i class="bi bi-person-plus-fill me-1"></i>Register
+          </a>
+          <a href="/login" class="btn btn-outline-light px-3 py-2">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Login
+          </a>
+        <% } else if (currentUser.role === 'Student') { %>
+          <a href="/student/search" class="btn btn-light fw-semibold px-3 py-2 text-primary">
+            <i class="bi bi-search me-1"></i>Search Projects
+          </a>
+          <a href="/student/projects/new" class="btn btn-outline-light px-3 py-2">
+            <i class="bi bi-plus-circle me-1"></i>Submit Proposal
+          </a>
+        <% } else if (currentUser.role === 'Program') { %>
+          <a href="/program/dashboard" class="btn btn-light fw-semibold px-3 py-2 text-primary">
+            <i class="bi bi-diagram-3 me-1"></i>Program Dashboard
+          </a>
+        <% } else if (currentUser.role === 'Supervisor') { %>
+          <a href="/supervisor/dashboard" class="btn btn-light fw-semibold px-3 py-2 text-primary">
+            <i class="bi bi-person-check me-1"></i>Supervisor Dashboard
+          </a>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="rp-hero-gallery">
+        <div class="rp-hero-photo-wrap">
+          <img
+            id="heroShowcaseImg"
+            src="/images/hero-campus-innovation.jpg"
+            alt="RP Musanze College students collaborating in the campus innovation lab"
+            class="rp-hero-photo"
+          />
+          <div class="rp-hero-caption">
+            <div class="fw-semibold small" id="heroShowcaseTitle">Campus Innovation Lab</div>
+          </div>
+        </div>
+        <div class="rp-hero-thumbs" role="group" aria-label="Switch project photo">
+          <button
+            type="button"
+            class="rp-hero-thumb active"
+            data-hero-img="/images/hero-campus-innovation.jpg"
+            data-hero-alt="RP Musanze College students collaborating in the campus innovation lab"
+            data-hero-title="Campus Innovation Lab"
+          >
+            <img src="/images/hero-campus-innovation.jpg" alt="" />
+            <span>Innovation Lab</span>
+          </button>
+          <button
+            type="button"
+            class="rp-hero-thumb"
+            data-hero-img="/images/track-ict-software.jpg"
+            data-hero-alt="ICT students working on IT and ECO software projects"
+            data-hero-title="ICT (IT &amp; ECO)"
+          >
+            <img src="/images/track-ict-software.jpg" alt="" />
+            <span>ICT</span>
+          </button>
+          <button
+            type="button"
+            class="rp-hero-thumb"
+            data-hero-img="/images/track-supervision-review.jpg"
+            data-hero-alt="Supervisor and student reviewing a final year project dissertation"
+            data-hero-title="Academic Supervision"
+          >
+            <img src="/images/track-supervision-review.jpg" alt="" />
+            <span>Supervision</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Compact Interactive Departments & Options Gallery -->
+<section aria-label="Departments and Options">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+    <h2 class="h5 fw-bold mb-0">
+      <i class="bi bi-building text-primary me-2"></i>Departments &amp; Options
+    </h2>
+    <div class="d-flex flex-wrap gap-1" role="group" aria-label="Filter departments">
+      <button type="button" class="btn btn-sm btn-rp track-filter-btn active" data-track-filter="all">All</button>
+      <button type="button" class="btn btn-sm btn-outline-primary track-filter-btn" data-track-filter="ict">ICT</button>
+      <button type="button" class="btn btn-sm btn-outline-primary track-filter-btn" data-track-filter="hospitality">Hospitality</button>
+      <button type="button" class="btn btn-sm btn-outline-primary track-filter-btn" data-track-filter="agriculture">Agricultural</button>
+      <button type="button" class="btn btn-sm btn-outline-primary track-filter-btn" data-track-filter="civil">Civil</button>
+      <button type="button" class="btn btn-sm btn-outline-primary track-filter-btn" data-track-filter="electrical">Electrical</button>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-sm-6 col-lg-4 track-card-col" data-track-category="ict">
+      <article class="rp-card rp-card-hover rp-gallery-card h-100"
+        role="button"
+        tabindex="0"
+        data-bs-toggle="modal"
+        data-bs-target="#trackDetailModal"
+        data-modal-img="/images/track-ict-software.jpg"
+        data-modal-badge="Department of ICT"
+        data-modal-title="ICT"
+        data-modal-desc="Options: IT, ECO."
+      >
+        <div class="rp-gallery-img-wrap">
+          <img src="/images/track-ict-software.jpg" alt="ICT students developing software and e-commerce systems" />
+          <span class="rp-gallery-badge">ICT</span>
+        </div>
+        <div class="p-3">
+          <h3 class="h6 fw-bold mb-1">ICT</h3>
+          <p class="text-muted small mb-0">IT &bull; ECO</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="col-sm-6 col-lg-4 track-card-col" data-track-category="hospitality">
+      <article class="rp-card rp-card-hover rp-gallery-card h-100"
+        role="button"
+        tabindex="0"
+        data-bs-toggle="modal"
+        data-bs-target="#trackDetailModal"
+        data-modal-img="/images/track-hospitality.jpg"
+        data-modal-badge="Department of Hospitality Management"
+        data-modal-title="Hospitality Management"
+        data-modal-desc="Options: Culinary Arts, Food and Beverage Operations, Room Division Management."
+      >
+        <div class="rp-gallery-img-wrap">
+          <img src="/images/track-hospitality.jpg" alt="Hospitality Management students in culinary and service training" />
+          <span class="rp-gallery-badge">Hospitality</span>
+        </div>
+        <div class="p-3">
+          <h3 class="h6 fw-bold mb-1">Hospitality Management</h3>
+          <p class="text-muted small mb-0">Culinary Arts &bull; Food &amp; Beverage Operations &bull; Room Division Management</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="col-sm-6 col-lg-4 track-card-col" data-track-category="agriculture">
+      <article class="rp-card rp-card-hover rp-gallery-card h-100"
+        role="button"
+        tabindex="0"
+        data-bs-toggle="modal"
+        data-bs-target="#trackDetailModal"
+        data-modal-img="/images/track-civil-agri.jpg"
+        data-modal-badge="Department of Agricultural Engineering"
+        data-modal-title="Agricultural Engineering"
+        data-modal-desc="Options: Crop Production, Irrigation and Drainage Technology, Food Processing."
+      >
+        <div class="rp-gallery-img-wrap">
+          <img src="/images/track-civil-agri.jpg" alt="Agricultural Engineering students inspecting irrigation and crop systems" />
+          <span class="rp-gallery-badge">Agricultural</span>
+        </div>
+        <div class="p-3">
+          <h3 class="h6 fw-bold mb-1">Agricultural Engineering</h3>
+          <p class="text-muted small mb-0">Crop Production &bull; Irrigation &amp; Drainage Technology &bull; Food Processing</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="col-sm-6 col-lg-4 track-card-col" data-track-category="civil">
+      <article class="rp-card rp-card-hover rp-gallery-card h-100"
+        role="button"
+        tabindex="0"
+        data-bs-toggle="modal"
+        data-bs-target="#trackDetailModal"
+        data-modal-img="/images/track-civil-engineering.jpg"
+        data-modal-badge="Department of Civil Engineering"
+        data-modal-title="Civil Engineering"
+        data-modal-desc="Options: Construction Technology, Highway Technology, Water and Sanitation Technology."
+      >
+        <div class="rp-gallery-img-wrap">
+          <img src="/images/track-civil-engineering.jpg" alt="Civil Engineering students testing materials and reviewing blueprints" />
+          <span class="rp-gallery-badge">Civil</span>
+        </div>
+        <div class="p-3">
+          <h3 class="h6 fw-bold mb-1">Civil Engineering</h3>
+          <p class="text-muted small mb-0">Construction Technology &bull; Highway Technology &bull; Water &amp; Sanitation Technology</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="col-sm-6 col-lg-4 track-card-col" data-track-category="electrical">
+      <article class="rp-card rp-card-hover rp-gallery-card h-100"
+        role="button"
+        tabindex="0"
+        data-bs-toggle="modal"
+        data-bs-target="#trackDetailModal"
+        data-modal-img="/images/track-iot-energy.jpg"
+        data-modal-badge="Department of Electrical and Electronics Engineering"
+        data-modal-title="Electrical and Electronics Engineering"
+        data-modal-desc="Options: Electrical Technology, Electrical Automation Technology."
+      >
+        <div class="rp-gallery-img-wrap">
+          <img src="/images/track-iot-energy.jpg" alt="Electrical and Electronics Engineering students testing power and automation circuits" />
+          <span class="rp-gallery-badge">Electrical</span>
+        </div>
+        <div class="p-3">
+          <h3 class="h6 fw-bold mb-1">Electrical &amp; Electronics Engineering</h3>
+          <p class="text-muted small mb-0">Electrical Technology &bull; Electrical Automation Technology</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Compact Photo Preview Modal -->
+<div class="modal fade" id="trackDetailModal" tabindex="-1" aria-labelledby="trackModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg overflow-hidden" style="border-radius: 14px;">
+      <div class="modal-header border-0 pb-2">
+        <div>
+          <span class="badge bg-primary-subtle text-primary mb-1" id="trackModalBadge">Department</span>
+          <h2 class="h6 fw-bold mb-0" id="trackModalTitle">Department Details</h2>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body pt-0">
+        <div class="rp-modal-photo-wrap mb-2">
+          <img id="trackModalImg" src="" alt="Department photograph" class="w-100 h-100 object-fit-cover" />
+        </div>
+        <p class="text-muted small mb-0" id="trackModalDesc"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

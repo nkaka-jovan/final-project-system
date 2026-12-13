@@ -1,0 +1,186 @@
+<%- include('../partials/header') %>
+
+<%
+  const pendingCount = projects.filter((p) => p.ProjectStatus === 'Pending').length;
+  const approvedCount = projects.filter((p) => p.ProjectStatus === 'Approved').length;
+  const completedCount = projects.filter((p) => p.ProjectStatus === 'Completed').length;
+  const marketCount = projects.filter((p) => p.MarketPromoted).length;
+%>
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+  <div>
+    <h1 class="h4 fw-bold mb-1">
+      <i class="bi bi-diagram-3 text-primary me-2"></i>Program Review Board
+    </h1>
+    <p class="text-muted small mb-0">
+      Review proposals, assign supervisors, and promote completed innovations.
+    </p>
+  </div>
+  <div class="btn-group btn-group-sm" role="group" aria-label="Filter projects by status">
+    <button type="button" class="btn btn-rp program-filter-btn active" data-status="ALL">All (<%= projects.length %>)</button>
+    <button type="button" class="btn btn-outline-primary program-filter-btn" data-status="Pending">Pending (<%= pendingCount %>)</button>
+    <button type="button" class="btn btn-outline-primary program-filter-btn" data-status="Approved">Approved (<%= approvedCount %>)</button>
+    <button type="button" class="btn btn-outline-primary program-filter-btn" data-status="Completed">Completed (<%= completedCount %>)</button>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="rp-card stat-card p-3">
+      <div>
+        <div class="text-muted small">All Proposals</div>
+        <div class="stat-number text-primary"><%= projects.length %></div>
+      </div>
+      <div class="stat-icon"><i class="bi bi-layers"></i></div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="rp-card stat-card stat-gold p-3">
+      <div>
+        <div class="text-muted small">Pending Review</div>
+        <div class="stat-number" style="color: var(--warn);"><%= pendingCount %></div>
+      </div>
+      <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="rp-card stat-card stat-success p-3">
+      <div>
+        <div class="text-muted small">Completed</div>
+        <div class="stat-number text-success"><%= completedCount %></div>
+      </div>
+      <div class="stat-icon"><i class="bi bi-check2-circle"></i></div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="rp-card stat-card stat-accent p-3">
+      <div>
+        <div class="text-muted small">Market Ready</div>
+        <div class="stat-number text-primary"><%= marketCount %></div>
+      </div>
+      <div class="stat-icon"><i class="bi bi-rocket-takeoff"></i></div>
+    </div>
+  </div>
+</div>
+
+<% if (projects.length === 0) { %>
+  <div class="rp-card p-4 text-center text-muted small">No student proposals submitted yet.</div>
+<% } else { %>
+  <div class="d-grid gap-3" id="programProjectsList">
+    <% projects.forEach((p) => { %>
+      <div class="rp-card p-3 p-md-4 program-project-item" data-status="<%= p.ProjectStatus %>">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-start gap-2 mb-3">
+          <div>
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+              <span class="badge bg-primary-subtle text-primary"><%= p.ProjectCode %></span>
+              <span class="badge bg-light text-dark border"><%= p.OptionName || p.OptionCode %></span>
+              <span class="status-badge status-<%= p.ProjectStatus %>"><%= p.ProjectStatus %></span>
+              <% if (p.MarketPromoted) { %>
+                <span class="status-badge status-Completed">
+                  <i class="bi bi-rocket-takeoff me-1"></i>Market Promoted
+                </span>
+              <% } %>
+            </div>
+            <h4 class="h6 fw-bold mb-1"><%= p.ProjectName %></h4>
+            <div class="small text-muted">
+              <strong><%= p.StudentFirstName %> <%= p.StudentLastName %></strong> (<%= p.StudentRegNumber %>)
+              <% if (p.StudentEmail) { %> &bull; <%= p.StudentEmail %><% } %>
+            </div>
+          </div>
+
+          <div class="text-lg-end small">
+            <% if (p.SupervisorEmail) { %>
+              <span class="badge bg-primary-subtle text-primary px-3 py-2">
+                <i class="bi bi-person-check me-1"></i>
+                <%= p.SupervisorFirstName %> <%= p.SupervisorLastName %>
+              </span>
+            <% } else { %>
+              <span class="badge bg-light text-muted border px-3 py-2">Unassigned</span>
+            <% } %>
+          </div>
+        </div>
+
+        <div class="row g-2 mb-3 small">
+          <div class="col-md-4">
+            <div class="rp-snippet-box h-100">
+              <strong class="d-block text-dark mb-1">Problem</strong>
+              <span class="text-muted line-clamp-3"><%= p.ProjectProblems %></span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="rp-snippet-box h-100">
+              <strong class="d-block text-dark mb-1">Solution</strong>
+              <span class="text-muted line-clamp-3"><%= p.ProjectSolutions %></span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="rp-snippet-box h-100">
+              <strong class="d-block text-dark mb-1">Abstract &amp; Files</strong>
+              <p class="text-muted line-clamp-2 mb-1"><%= p.ProjectAbstract %></p>
+              <% if (p.ProjectDissertation) { %>
+                <a href="<%= p.ProjectDissertation %>" target="_blank" class="me-2 fw-semibold">Dissertation</a>
+              <% } %>
+              <% if (p.ProjectSourceCodes) { %>
+                <a href="<%= p.ProjectSourceCodes %>" target="_blank" class="fw-semibold">Source Code</a>
+              <% } %>
+            </div>
+          </div>
+        </div>
+
+        <% if (p.similarMatches && p.similarMatches.length > 0) { %>
+          <div class="alert alert-warning py-2 px-3 small mb-3">
+            <strong><i class="bi bi-exclamation-triangle-fill me-1"></i>Redundancy Alert:</strong>
+            <% p.similarMatches.forEach((m, idx) => { %>
+              <%= idx > 0 ? '; ' : '' %><strong><%= m.ProjectName %></strong> (<%= m.ProjectCode %>, <%= m.similarityScore %>% match)
+            <% }) %>
+          </div>
+        <% } %>
+
+        <!-- Actions -->
+        <div class="border-top pt-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <% if (p.ProjectStatus === 'Pending') { %>
+            <form action="/program/projects/<%= p.ProjectCode %>/approve" method="POST" class="d-flex flex-wrap align-items-center gap-2">
+              <select name="SupervisorEmail" class="form-select form-select-sm" style="min-width: 230px;" required>
+                <option value="">-- Assign Supervisor --</option>
+                <% supervisors.forEach((sup) => { %>
+                  <option value="<%= sup.SupervisorEmail %>">
+                    <%= sup.SupervisorFirstName %> <%= sup.SupervisorLastName %> (<%= sup.SupervisorEmail %>)
+                  </option>
+                <% }) %>
+              </select>
+              <button type="submit" class="btn btn-rp btn-sm fw-semibold">
+                <i class="bi bi-check-lg me-1"></i>Approve &amp; Assign
+              </button>
+            </form>
+
+            <form action="/program/projects/<%= p.ProjectCode %>/reject" method="POST" class="d-flex align-items-center gap-2">
+              <input
+                type="text"
+                name="Reason"
+                class="form-control form-control-sm"
+                placeholder="Reason for rejection..."
+              />
+              <button type="submit" class="btn btn-outline-danger btn-sm">
+                <i class="bi bi-x-lg me-1"></i>Reject
+              </button>
+            </form>
+          <% } else if (p.ProjectStatus === 'Completed' || p.ProjectStatus === 'Approved') { %>
+            <div class="small text-muted">
+              Status: <strong><%= p.ProjectStatus %></strong>
+            </div>
+            <form action="/program/projects/<%= p.ProjectCode %>/promote" method="POST">
+              <button type="submit" class="btn btn-sm <%= p.MarketPromoted ? 'btn-outline-secondary' : 'btn-rp' %>">
+                <i class="bi bi-rocket-takeoff me-1"></i>
+                <%= p.MarketPromoted ? 'Remove from Market Showcase' : 'Promote to Market Showcase' %>
+              </button>
+            </form>
+          <% } else { %>
+            <span class="small text-muted">Proposal rejected.</span>
+          <% } %>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

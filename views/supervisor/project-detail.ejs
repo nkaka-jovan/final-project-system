@@ -1,0 +1,116 @@
+<%- include('../partials/header') %>
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+  <div>
+    <div class="d-flex align-items-center gap-2 mb-1">
+      <span class="badge bg-primary-subtle text-primary"><%= project.ProjectCode %></span>
+      <span class="status-badge status-<%= project.ProjectStatus %>"><%= project.ProjectStatus %></span>
+    </div>
+    <h1 class="h3 fw-bold mb-0"><%= project.ProjectName %></h1>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="/supervisor/dashboard" class="btn btn-outline-secondary btn-sm">
+      <i class="bi bi-arrow-left me-1"></i>Back
+    </a>
+    <% if (project.ProjectStatus === 'Approved') { %>
+      <form
+        action="/supervisor/projects/<%= project.ProjectCode %>/complete"
+        method="POST"
+        onsubmit="return confirm('Confirm this project is complete?');"
+      >
+        <button type="submit" class="btn btn-success btn-sm fw-semibold">
+          <i class="bi bi-check-circle me-1"></i>Mark Project Completed
+        </button>
+      </form>
+    <% } %>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="rp-card p-4 mb-4">
+      <h5 class="fw-bold mb-3">Student &amp; Project Overview</h5>
+      <div class="mb-3 small">
+        <strong>Student:</strong> <%= project.StudentFirstName %> <%= project.StudentLastName %> (<%= project.StudentRegNumber %>)<br />
+        <strong>Email:</strong> <%= project.StudentEmail %> &bull; <strong>Phone:</strong> <%= project.StudentPhoneNumber %><br />
+        <strong>Program:</strong> <%= project.OptionName %> (<%= project.DepartmentName || project.OptionCode %>)
+      </div>
+      <div class="mb-3">
+        <div class="small fw-semibold text-muted text-uppercase">Problems</div>
+        <p class="small mb-0"><%= project.ProjectProblems %></p>
+      </div>
+      <div class="mb-3">
+        <div class="small fw-semibold text-muted text-uppercase">Solutions</div>
+        <p class="small mb-0"><%= project.ProjectSolutions %></p>
+      </div>
+      <div>
+        <div class="small fw-semibold text-muted text-uppercase">Abstract</div>
+        <p class="small mb-0"><%= project.ProjectAbstract %></p>
+      </div>
+    </div>
+
+    <div class="rp-card p-4">
+      <h5 class="fw-bold mb-3">Submitted Deliverables</h5>
+      <div class="d-flex flex-wrap gap-2">
+        <% if (project.ProjectDissertation) { %>
+          <a href="<%= project.ProjectDissertation %>" target="_blank" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-file-earmark-pdf me-1"></i>View Dissertation Book
+          </a>
+        <% } else { %>
+          <span class="badge bg-light text-muted border p-2">No Dissertation Uploaded Yet</span>
+        <% } %>
+
+        <% if (project.ProjectSourceCodes) { %>
+          <a href="<%= project.ProjectSourceCodes %>" target="_blank" class="btn btn-outline-dark btn-sm">
+            <i class="bi bi-code-slash me-1"></i>View Source Codes
+          </a>
+        <% } else { %>
+          <span class="badge bg-light text-muted border p-2">No Source Code Uploaded Yet</span>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="rp-card p-4">
+      <h5 class="fw-bold mb-3">
+        <i class="bi bi-chat-dots text-primary me-2"></i>Direct Student Interaction
+      </h5>
+
+      <div class="chat-thread mb-3">
+        <% if (interactions.length === 0) { %>
+          <p class="text-muted small text-center my-4">No messages yet.</p>
+        <% } else { %>
+          <% interactions.forEach((msg) => { %>
+            <div class="chat-bubble role-<%= msg.SenderRole %>">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <strong class="small"><%= msg.SenderName %> (<%= msg.SenderRole %>)</strong>
+                <small class="text-muted" style="font-size: 0.72rem;">
+                  <%= new Date(msg.CreatedAt).toLocaleString() %>
+                </small>
+              </div>
+              <div class="small"><%= msg.Message %></div>
+            </div>
+          <% }) %>
+        <% } %>
+      </div>
+
+      <form action="/supervisor/projects/<%= project.ProjectCode %>/interact" method="POST">
+        <div class="input-group">
+          <input
+            type="text"
+            name="Message"
+            class="form-control"
+            placeholder="Send guidance or completion feedback to the student..."
+            required
+          />
+          <button type="submit" class="btn btn-rp">
+            <i class="bi bi-send me-1"></i>Send
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,116 @@
+<nav class="navbar navbar-dark rp-navbar sticky-top">
+  <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <a class="navbar-brand d-flex align-items-center mb-0" href="/">
+      <span class="rp-brand-badge"><i class="bi bi-mortarboard-fill"></i></span>
+      <span>RP Musanze FYP Portal</span>
+    </a>
+
+    <% if (currentUser && currentUser.role === 'Student') { %>
+      <form
+        action="/student/search"
+        method="GET"
+        class="rp-nav-search order-3 order-md-2 mx-md-auto"
+        role="search"
+      >
+        <div class="input-group input-group-sm">
+          <input
+            type="search"
+            name="q"
+            class="form-control"
+            placeholder="Search past projects..."
+            value="<%= typeof query !== 'undefined' ? query : '' %>"
+            aria-label="Search past projects"
+          />
+          <button class="btn" type="submit" title="Search projects">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+      </form>
+    <% } %>
+
+    <div class="d-flex align-items-center gap-2 order-2 order-md-3 ms-auto ms-md-0">
+      <% if (currentUser) { %>
+        <span class="badge bg-light text-dark px-3 py-2 rounded-pill d-none d-sm-inline-flex align-items-center">
+          <i class="bi bi-person-circle me-1 text-primary"></i>
+          <%= currentUser.name %> (<%= currentUser.role %>)
+        </span>
+      <% } %>
+
+      <div class="dropdown">
+        <button
+          class="btn rp-menu-icon-btn"
+          type="button"
+          id="mainMenuBtn"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+          aria-label="Open menu"
+          title="Menu"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end rp-nav-dropdown shadow border-0 mt-2" aria-labelledby="mainMenuBtn">
+          <% if (currentUser) { %>
+            <li class="dropdown-header small text-muted px-2 py-1 d-sm-none">
+              <strong><%= currentUser.name %></strong> (<%= currentUser.role %>)
+            </li>
+            <li class="d-sm-none"><hr class="dropdown-divider my-1" /></li>
+
+            <% if (currentUser.role === 'Student') { %>
+              <li>
+                <a class="dropdown-item <%= currentPath === '/student/dashboard' ? 'active' : '' %>" href="/student/dashboard">
+                  <i class="bi bi-speedometer2 me-2"></i>My Projects
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item <%= currentPath === '/student/projects/new' ? 'active' : '' %>" href="/student/projects/new">
+                  <i class="bi bi-plus-circle me-2"></i>Submit Proposal
+                </a>
+              </li>
+            <% } else if (currentUser.role === 'Program') { %>
+              <li>
+                <a class="dropdown-item <%= currentPath.startsWith('/program') ? 'active' : '' %>" href="/program/dashboard">
+                  <i class="bi bi-diagram-3 me-2"></i>Program Review
+                </a>
+              </li>
+            <% } else if (currentUser.role === 'Supervisor') { %>
+              <li>
+                <a class="dropdown-item <%= currentPath.startsWith('/supervisor') ? 'active' : '' %>" href="/supervisor/dashboard">
+                  <i class="bi bi-person-check me-2"></i>Assigned Projects
+                </a>
+              </li>
+            <% } %>
+
+            <li>
+              <a class="dropdown-item <%= currentPath === '/' ? 'active' : '' %>" href="/">
+                <i class="bi bi-house-door me-2"></i>Home
+              </a>
+            </li>
+            <li><hr class="dropdown-divider my-1" /></li>
+            <li>
+              <a class="dropdown-item text-danger" href="/logout">
+                <i class="bi bi-box-arrow-right me-2"></i>Logout
+              </a>
+            </li>
+          <% } else { %>
+            <li>
+              <a class="dropdown-item <%= currentPath === '/' ? 'active' : '' %>" href="/">
+                <i class="bi bi-house-door me-2"></i>Home
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item <%= currentPath === '/login' ? 'active' : '' %>" href="/login">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Login
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item <%= currentPath === '/register' ? 'active' : '' %>" href="/register">
+                <i class="bi bi-person-plus me-2"></i>Student Register
+              </a>
+            </li>
+          <% } %>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>

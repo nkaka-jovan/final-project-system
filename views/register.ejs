@@ -1,0 +1,140 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="rp-card p-4 p-md-5">
+      <div class="mb-4">
+        <h1 class="h4 fw-bold mb-1">
+          <i class="bi bi-person-plus-fill text-primary me-2"></i>Create Student Account
+        </h1>
+        <p class="text-muted small mb-0">
+          Register with your RP Musanze College details to submit and manage your Final Year Project.
+        </p>
+      </div>
+
+      <% if (typeof inlineError !== 'undefined' && inlineError) { %>
+        <div class="alert alert-danger"><%= inlineError %></div>
+      <% } %>
+
+      <form action="/register" method="POST" class="row g-3">
+        <div class="col-md-6">
+          <label for="StudentRegNumber" class="form-label">Registration Number *</label>
+          <input
+            type="text"
+            class="form-control"
+            id="StudentRegNumber"
+            name="StudentRegNumber"
+            placeholder="e.g. 22RP01234"
+            value="<%= formData.StudentRegNumber || '' %>"
+            required
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label for="OptionCode" class="form-label">Program / Option *</label>
+          <select class="form-select" id="OptionCode" name="OptionCode" required>
+            <option value="">-- Select your Option --</option>
+            <%- include('partials/option-select-items', { options, selectedOption: formData.OptionCode }) %>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label for="StudentFirstName" class="form-label">First Name *</label>
+          <input
+            type="text"
+            class="form-control"
+            id="StudentFirstName"
+            name="StudentFirstName"
+            value="<%= formData.StudentFirstName || '' %>"
+            required
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label for="StudentLastName" class="form-label">Last Name *</label>
+          <input
+            type="text"
+            class="form-control"
+            id="StudentLastName"
+            name="StudentLastName"
+            value="<%= formData.StudentLastName || '' %>"
+            required
+          />
+        </div>
+
+        <div class="col-md-4">
+          <label for="StudentGender" class="form-label">Gender *</label>
+          <select class="form-select" id="StudentGender" name="StudentGender" required>
+            <option value="">-- Select --</option>
+            <option value="Male" <%= formData.StudentGender === 'Male' ? 'selected' : '' %>>Male</option>
+            <option value="Female" <%= formData.StudentGender === 'Female' ? 'selected' : '' %>>Female</option>
+            <option value="Other" <%= formData.StudentGender === 'Other' ? 'selected' : '' %>>Other</option>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label for="StudentEmail" class="form-label">Email Address *</label>
+          <input
+            type="email"
+            class="form-control"
+            id="StudentEmail"
+            name="StudentEmail"
+            placeholder="name@student.rp.ac.rw"
+            value="<%= formData.StudentEmail || '' %>"
+            required
+          />
+        </div>
+
+        <div class="col-md-4">
+          <label for="StudentPhoneNumber" class="form-label">Phone Number *</label>
+          <input
+            type="text"
+            class="form-control"
+            id="StudentPhoneNumber"
+            name="StudentPhoneNumber"
+            placeholder="+250788000000"
+            value="<%= formData.StudentPhoneNumber || '' %>"
+            required
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label for="Password" class="form-label">Password *</label>
+          <input
+            type="password"
+            class="form-control"
+            id="Password"
+            name="Password"
+            minlength="6"
+            placeholder="At least 6 characters"
+            required
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label for="ConfirmPassword" class="form-label">Confirm Password *</label>
+          <input
+            type="password"
+            class="form-control"
+            id="ConfirmPassword"
+            name="ConfirmPassword"
+            minlength="6"
+            placeholder="Repeat password"
+            required
+          />
+        </div>
+
+        <div class="col-12 mt-4 d-flex justify-content-between align-items-center">
+          <span class="small text-muted">
+            Already registered? <a href="/login">Login here</a>
+          </span>
+          <button type="submit" class="btn btn-rp px-4 py-2 fw-semibold">
+            <i class="bi bi-check2-circle me-1"></i>Create Account
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

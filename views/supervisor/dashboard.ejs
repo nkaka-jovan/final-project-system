@@ -1,0 +1,82 @@
+<%- include('../partials/header') %>
+
+<%
+  const activeCount = projects.filter((p) => p.ProjectStatus === 'Approved').length;
+  const doneCount = projects.filter((p) => p.ProjectStatus === 'Completed').length;
+%>
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+  <div>
+    <h1 class="h4 fw-bold mb-1">
+      <i class="bi bi-person-check text-primary me-2"></i>Supervisor Workspace
+    </h1>
+    <p class="text-muted small mb-0">
+      <strong><%= currentUser.name %></strong> &bull; <%= currentUser.email %>
+    </p>
+  </div>
+  <div class="d-flex gap-2 small">
+    <span class="badge bg-primary-subtle text-primary px-3 py-2">Assigned: <%= projects.length %></span>
+    <span class="badge bg-light text-dark border px-3 py-2">Active: <%= activeCount %></span>
+    <span class="status-badge status-Completed">Completed: <%= doneCount %></span>
+  </div>
+</div>
+
+<div class="rp-card p-3 p-md-4">
+  <h2 class="h6 fw-bold mb-3">Assigned Student Projects</h2>
+
+  <% if (projects.length === 0) { %>
+    <div class="text-center py-5 text-muted">
+      No projects are currently assigned to you by the Program.
+    </div>
+  <% } else { %>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Code</th>
+            <th>Project Name</th>
+            <th>Student</th>
+            <th>Program / Option</th>
+            <th>Deliverables</th>
+            <th>Status</th>
+            <th class="text-end">Review</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% projects.forEach((p) => { %>
+            <tr>
+              <td class="fw-semibold"><%= p.ProjectCode %></td>
+              <td class="fw-semibold"><%= p.ProjectName %></td>
+              <td class="small">
+                <div><%= p.StudentFirstName %> <%= p.StudentLastName %></div>
+                <div class="text-muted"><%= p.StudentRegNumber %></div>
+              </td>
+              <td class="small"><%= p.OptionName || p.OptionCode %></td>
+              <td class="small">
+                <% if (p.ProjectDissertation) { %>
+                  <span class="badge bg-success-subtle text-success">Dissertation</span>
+                <% } %>
+                <% if (p.ProjectSourceCodes) { %>
+                  <span class="badge bg-dark-subtle text-dark">Source Code</span>
+                <% } %>
+                <% if (!p.ProjectDissertation && !p.ProjectSourceCodes) { %>
+                  <span class="text-muted">Pending upload</span>
+                <% } %>
+              </td>
+              <td>
+                <span class="status-badge status-<%= p.ProjectStatus %>"><%= p.ProjectStatus %></span>
+              </td>
+              <td class="text-end">
+                <a href="/supervisor/projects/<%= p.ProjectCode %>" class="btn btn-sm btn-rp">
+                  <i class="bi bi-chat-left-text me-1"></i>Interact &amp; Review
+                </a>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

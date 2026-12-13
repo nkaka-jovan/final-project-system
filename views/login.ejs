@@ -1,0 +1,145 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="rp-card p-4 p-md-5">
+      <div class="text-center mb-4">
+        <div class="d-inline-flex align-items-center justify-content-center bg-primary-subtle text-primary rounded-circle mb-3" style="width: 56px; height: 56px;">
+          <i class="bi bi-shield-lock fs-4"></i>
+        </div>
+        <h1 class="h4 fw-bold mb-1">Portal Login</h1>
+        <p class="text-muted small mb-0">Sign in to RP Musanze College FYP Portal</p>
+      </div>
+
+      <!-- Role Tabs -->
+      <ul class="nav nav-pills nav-fill mb-4 bg-light p-1 rounded-3" id="loginRoleTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link <%= activeTab === 'student' ? 'active' : '' %>" id="student-tab" data-bs-toggle="pill" data-bs-target="#student-pane" type="button" role="tab">
+            <i class="bi bi-mortarboard me-1"></i>Student
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link <%= activeTab === 'supervisor' ? 'active' : '' %>" id="supervisor-tab" data-bs-toggle="pill" data-bs-target="#supervisor-pane" type="button" role="tab">
+            <i class="bi bi-person-check me-1"></i>Supervisor
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link <%= activeTab === 'program' ? 'active' : '' %>" id="program-tab" data-bs-toggle="pill" data-bs-target="#program-pane" type="button" role="tab">
+            <i class="bi bi-diagram-3 me-1"></i>Program
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- Student Login -->
+        <div class="tab-pane fade <%= activeTab === 'student' ? 'show active' : '' %>" id="student-pane" role="tabpanel">
+          <form action="/login" method="POST">
+            <input type="hidden" name="role" value="student" />
+            <div class="mb-3">
+              <label for="StudentRegNumber" class="form-label">Registration Number</label>
+              <input
+                type="text"
+                class="form-control"
+                id="StudentRegNumber"
+                name="StudentRegNumber"
+                placeholder="e.g. 22RP01001"
+                required
+              />
+            </div>
+            <div class="mb-4">
+              <label for="StudentLoginPass" class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="StudentLoginPass"
+                name="Password"
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-rp w-100 py-2 fw-semibold">
+              <i class="bi bi-box-arrow-in-right me-1"></i>Login as Student
+            </button>
+          </form>
+          <div class="alert alert-light border mt-3 mb-0 small">
+            <strong>Demo Student:</strong> <code>22RP01001</code> / <code>student123</code>
+            <br />
+            New student? <a href="/register" class="fw-semibold">Create an account here</a>.
+          </div>
+        </div>
+
+        <!-- Supervisor Login -->
+        <div class="tab-pane fade <%= activeTab === 'supervisor' ? 'show active' : '' %>" id="supervisor-pane" role="tabpanel">
+          <form action="/login" method="POST">
+            <input type="hidden" name="role" value="supervisor" />
+            <div class="mb-3">
+              <label for="SupervisorEmail" class="form-label">Supervisor Email</label>
+              <input
+                type="email"
+                class="form-control"
+                id="SupervisorEmail"
+                name="SupervisorEmail"
+                placeholder="e.g. j.habimana@rpmusanze.ac.rw"
+                required
+              />
+            </div>
+            <div class="mb-4">
+              <label for="SupervisorLoginPass" class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="SupervisorLoginPass"
+                name="Password"
+                placeholder="Enter password"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-rp w-100 py-2 fw-semibold">
+              <i class="bi bi-person-check me-1"></i>Login as Supervisor
+            </button>
+          </form>
+          <div class="alert alert-light border mt-3 mb-0 small">
+            <strong>Demo Supervisor:</strong> <code>j.habimana@rpmusanze.ac.rw</code> / <code>supervisor123</code>
+          </div>
+        </div>
+
+        <!-- Program Coordinator Login -->
+        <div class="tab-pane fade <%= activeTab === 'program' ? 'show active' : '' %>" id="program-pane" role="tabpanel">
+          <form action="/login" method="POST">
+            <input type="hidden" name="role" value="program" />
+            <div class="mb-3">
+              <label for="ProgramEmail" class="form-label">Program Coordinator Email</label>
+              <input
+                type="email"
+                class="form-control"
+                id="ProgramEmail"
+                name="ProgramEmail"
+                placeholder="program@rpmusanze.ac.rw"
+                required
+              />
+            </div>
+            <div class="mb-4">
+              <label for="ProgramLoginPass" class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="ProgramLoginPass"
+                name="Password"
+                placeholder="Enter password"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-rp w-100 py-2 fw-semibold">
+              <i class="bi bi-diagram-3 me-1"></i>Login as Program Coordinator
+            </button>
+          </form>
+          <div class="alert alert-light border mt-3 mb-0 small">
+            <strong>Demo Program:</strong> <code>program@rpmusanze.ac.rw</code> / <code>program123</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

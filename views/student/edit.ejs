@@ -1,0 +1,86 @@
+<%- include('../partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h1 class="h3 fw-bold mb-1">Modify Pending Proposal</h1>
+        <p class="text-muted small mb-0">Project Code: <strong><%= project.ProjectCode %></strong></p>
+      </div>
+      <a href="/student/projects/<%= project.ProjectCode %>" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Back
+      </a>
+    </div>
+
+    <div class="rp-card p-4 p-md-5">
+      <form action="/student/projects/<%= project.ProjectCode %>/edit" method="POST" enctype="multipart/form-data" class="row g-3">
+        <div class="col-md-8">
+          <label for="ProjectName" class="form-label">Project Title *</label>
+          <input
+            type="text"
+            class="form-control"
+            id="ProjectName"
+            name="ProjectName"
+            value="<%= project.ProjectName %>"
+            required
+          />
+        </div>
+
+        <div class="col-md-4">
+          <label for="OptionCode" class="form-label">Program / Option *</label>
+          <select class="form-select" id="OptionCode" name="OptionCode" required>
+            <%- include('../partials/option-select-items', { options, selectedOption: project.OptionCode }) %>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label for="ProjectProblems" class="form-label">Problem Statement *</label>
+          <textarea class="form-control" id="ProjectProblems" name="ProjectProblems" rows="4" required><%= project.ProjectProblems %></textarea>
+        </div>
+
+        <div class="col-md-6">
+          <label for="ProjectSolutions" class="form-label">Proposed Solution *</label>
+          <textarea class="form-control" id="ProjectSolutions" name="ProjectSolutions" rows="4" required><%= project.ProjectSolutions %></textarea>
+        </div>
+
+        <div class="col-12">
+          <label for="ProjectAbstract" class="form-label">Abstract *</label>
+          <textarea class="form-control" id="ProjectAbstract" name="ProjectAbstract" rows="3" required><%= project.ProjectAbstract %></textarea>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Update Dissertation (optional)</label>
+          <input type="file" class="form-control mb-2" name="DissertationFile" accept=".pdf,.doc,.docx" />
+          <input
+            type="url"
+            class="form-control form-control-sm"
+            name="ProjectDissertationUrl"
+            value="<%= project.ProjectDissertation || '' %>"
+            placeholder="https://..."
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Update Source Codes (optional)</label>
+          <input type="file" class="form-control mb-2" name="SourceCodeFile" accept=".zip,.rar,.tar,.gz" />
+          <input
+            type="url"
+            class="form-control form-control-sm"
+            name="ProjectSourceCodesUrl"
+            value="<%= project.ProjectSourceCodes || '' %>"
+            placeholder="https://..."
+          />
+        </div>
+
+        <div class="col-12 d-flex justify-content-end gap-2 mt-4">
+          <a href="/student/projects/<%= project.ProjectCode %>" class="btn btn-light border">Cancel</a>
+          <button type="submit" class="btn btn-rp px-4 fw-semibold">
+            <i class="bi bi-save me-1"></i>Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

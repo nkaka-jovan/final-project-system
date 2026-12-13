@@ -1,0 +1,195 @@
+<%- include('../partials/header') %>
+
+<!-- Minimal Student Header -->
+<div class="rp-card p-3 mb-3">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div>
+      <h1 class="h5 fw-bold mb-1">Welcome, <%= currentUser.name %></h1>
+      <div class="d-flex flex-wrap align-items-center gap-2 text-muted small">
+        <span><i class="bi bi-person-badge me-1"></i><%= currentUser.id %></span>
+        <% if (currentUser.optionName) { %>
+          <span>&bull;</span>
+          <span><%= currentUser.optionName %></span>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-2 ms-auto">
+      <a href="/student/search" class="btn btn-outline-primary btn-sm">
+        <i class="bi bi-search me-1"></i>Search Projects
+      </a>
+
+      <div class="dropdown">
+        <button
+          class="btn btn-outline-primary btn-sm d-inline-flex align-items-center justify-content-center"
+          type="button"
+          id="dashboardQuickMenu"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+          aria-label="Dashboard actions menu"
+          title="Menu"
+        >
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end rp-nav-dropdown shadow border-0 mt-1" aria-labelledby="dashboardQuickMenu">
+          <li>
+            <a class="dropdown-item" href="/student/projects/new">
+              <i class="bi bi-plus-circle me-2 text-primary"></i>New Proposal
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="/">
+              <i class="bi bi-house-door me-2 text-primary"></i>Home
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Compact Summary Strip -->
+<div class="row g-2 mb-3">
+  <div class="col-6 col-md-3">
+    <div class="rp-card stat-card stat-card-sm">
+      <div>
+        <div class="text-muted small">Submissions</div>
+        <div class="stat-number text-primary"><%= summary.total %></div>
+      </div>
+      <div class="stat-icon"><i class="bi bi-journal-text"></i></div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="rp-card stat-card stat-card-sm stat-gold">
+      <div>
+        <div class="text-muted small">Pending</div>
+        <div class="stat-number" style="color: var(--warn);"><%= summary.pending %></div>
+      </div>
+      <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="rp-card stat-card stat-card-sm stat-accent">
+      <div>
+        <div class="text-muted small">Approved</div>
+        <div class="stat-number text-primary"><%= summary.approved %></div>
+      </div>
+      <div class="stat-icon"><i class="bi bi-patch-check"></i></div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="rp-card stat-card stat-card-sm stat-success">
+      <div>
+        <div class="text-muted small">Completed</div>
+        <div class="stat-number text-success"><%= summary.completed %></div>
+      </div>
+      <div class="stat-icon"><i class="bi bi-trophy"></i></div>
+    </div>
+  </div>
+</div>
+
+<!-- My Projects -->
+<div class="rp-card p-3">
+  <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+    <h2 class="h6 fw-bold mb-0">My Projects</h2>
+    <span class="text-muted small">Editable while Pending</span>
+  </div>
+
+  <% if (projects.length === 0) { %>
+    <div class="text-center py-4">
+      <i class="bi bi-folder2-open fs-2 text-muted"></i>
+      <div class="fw-semibold mt-2 mb-1">No project proposals yet</div>
+      <p class="text-muted small mb-0">Search past projects first, or use the menu icon to submit a proposal.</p>
+    </div>
+  <% } else { %>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Project</th>
+            <th>Program</th>
+            <th>Status</th>
+            <th>Supervisor</th>
+            <th class="text-end">Menu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% projects.forEach((p) => { %>
+            <tr>
+              <td>
+                <a href="/student/projects/<%= p.ProjectCode %>" class="fw-semibold text-decoration-none d-inline-block">
+                  <%= p.ProjectName %>
+                </a>
+                <div class="d-flex align-items-center gap-2 mt-1 small">
+                  <span class="text-muted"><%= p.ProjectCode %></span>
+                  <% if (p.MarketPromoted) { %>
+                    <span class="badge bg-success-subtle text-success">Market Ready</span>
+                  <% } %>
+                </div>
+              </td>
+              <td class="small text-muted"><%= p.OptionName || p.OptionCode %></td>
+              <td>
+                <span class="status-badge status-<%= p.ProjectStatus %>"><%= p.ProjectStatus %></span>
+              </td>
+              <td class="small">
+                <% if (p.SupervisorEmail) { %>
+                  <span title="<%= p.SupervisorEmail %>"><%= p.SupervisorFirstName %> <%= p.SupervisorLastName %></span>
+                <% } else { %>
+                  <span class="text-muted">Unassigned</span>
+                <% } %>
+              </td>
+              <td class="text-end">
+                <div class="dropdown d-inline-block">
+                  <button
+                    class="btn rp-row-menu-btn"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    data-bs-popper-config='{"strategy":"fixed"}'
+                    aria-expanded="false"
+                    aria-label="Project actions for <%= p.ProjectCode %>"
+                  >
+                    <i class="bi bi-three-dots-vertical"></i>
+                  </button>
+                  <ul class="dropdown-menu dropdown-menu-end rp-nav-dropdown shadow border-0">
+                    <li>
+                      <a class="dropdown-item" href="/student/projects/<%= p.ProjectCode %>">
+                        <i class="bi bi-eye me-2 text-primary"></i>View Details
+                      </a>
+                    </li>
+                    <% if (p.ProjectStatus === 'Pending') { %>
+                      <li>
+                        <a class="dropdown-item" href="/student/projects/<%= p.ProjectCode %>/edit">
+                          <i class="bi bi-pencil me-2 text-secondary"></i>Edit Proposal
+                        </a>
+                      </li>
+                      <li><hr class="dropdown-divider my-1" /></li>
+                      <li>
+                        <form
+                          action="/student/projects/<%= p.ProjectCode %>/delete"
+                          method="POST"
+                          onsubmit="return confirm('Delete pending project <%= p.ProjectCode %>?');"
+                        >
+                          <button type="submit" class="dropdown-item text-danger">
+                            <i class="bi bi-trash me-2"></i>Delete Proposal
+                          </button>
+                        </form>
+                      </li>
+                    <% } else { %>
+                      <li>
+                        <span class="dropdown-item-text small text-muted">
+                          <i class="bi bi-lock-fill me-2"></i>Locked after review
+                        </span>
+                      </li>
+                    <% } %>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,17 @@
+<%
+  const grouped = {};
+  (options || []).forEach((opt) => {
+    const dept = opt.DepartmentName || 'Other';
+    if (!grouped[dept]) grouped[dept] = [];
+    grouped[dept].push(opt);
+  });
+  Object.keys(grouped).forEach((dept) => {
+%>
+  <optgroup label="<%= dept %>">
+    <% grouped[dept].forEach((opt) => { %>
+      <option value="<%= opt.OptionCode %>" <%= selectedOption === opt.OptionCode ? 'selected' : '' %>>
+        <%= opt.OptionName %>
+      </option>
+    <% }) %>
+  </optgroup>
+<% }) %>
