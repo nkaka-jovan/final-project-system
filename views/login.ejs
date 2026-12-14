@@ -24,8 +24,8 @@
           </button>
         </li>
         <li class="nav-item" role="presentation">
-          <button class="nav-link <%= activeTab === 'program' ? 'active' : '' %>" id="program-tab" data-bs-toggle="pill" data-bs-target="#program-pane" type="button" role="tab">
-            <i class="bi bi-diagram-3 me-1"></i>Program
+          <button class="nav-link <%= (activeTab === 'hod' || activeTab === 'program') ? 'active' : '' %>" id="hod-tab" data-bs-toggle="pill" data-bs-target="#hod-pane" type="button" role="tab">
+            <i class="bi bi-person-gear me-1"></i>HOD
           </button>
         </li>
       </ul>
@@ -62,7 +62,7 @@
             </button>
           </form>
           <div class="alert alert-light border mt-3 mb-0 small">
-            <strong>Demo Student:</strong> <code>22RP01001</code> / <code>student123</code>
+        
             <br />
             New student? <a href="/register" class="fw-semibold">Create an account here</a>.
           </div>
@@ -98,44 +98,41 @@
               <i class="bi bi-person-check me-1"></i>Login as Supervisor
             </button>
           </form>
-          <div class="alert alert-light border mt-3 mb-0 small">
-            <strong>Demo Supervisor:</strong> <code>j.habimana@rpmusanze.ac.rw</code> / <code>supervisor123</code>
-          </div>
+      
         </div>
 
-        <!-- Program Coordinator Login -->
-        <div class="tab-pane fade <%= activeTab === 'program' ? 'show active' : '' %>" id="program-pane" role="tabpanel">
+        <!-- HOD Login -->
+        <div class="tab-pane fade <%= (activeTab === 'hod' || activeTab === 'program') ? 'show active' : '' %>" id="hod-pane" role="tabpanel">
+    
           <form action="/login" method="POST">
-            <input type="hidden" name="role" value="program" />
+            <input type="hidden" name="role" value="hod" />
             <div class="mb-3">
-              <label for="ProgramEmail" class="form-label">Program Coordinator Email</label>
+              <label for="HodEmail" class="form-label">HOD Email</label>
               <input
                 type="email"
                 class="form-control"
-                id="ProgramEmail"
-                name="ProgramEmail"
-                placeholder="program@rpmusanze.ac.rw"
+                id="HodEmail"
+                name="HodEmail"
+                placeholder="hod@rpmusanze.ac.rw"
                 required
               />
             </div>
             <div class="mb-4">
-              <label for="ProgramLoginPass" class="form-label">Password</label>
+              <label for="HodLoginPass" class="form-label">Password</label>
               <input
                 type="password"
                 class="form-control"
-                id="ProgramLoginPass"
+                id="HodLoginPass"
                 name="Password"
                 placeholder="Enter password"
                 required
               />
             </div>
             <button type="submit" class="btn btn-rp w-100 py-2 fw-semibold">
-              <i class="bi bi-diagram-3 me-1"></i>Login as Program Coordinator
+              <i class="bi bi-person-gear me-1"></i>Login as HOD
             </button>
           </form>
-          <div class="alert alert-light border mt-3 mb-0 small">
-            <strong>Demo Program:</strong> <code>program@rpmusanze.ac.rw</code> / <code>program123</code>
-          </div>
+          
         </div>
       </div>
     </div>

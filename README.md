@@ -38,4 +38,4 @@ See `database/fyp.sql` for the full MySQL schema:
 ## Demo Accounts (Seeded Automatically)
 - **Student**: `22RP01001` / `student123`
 - **Supervisor**: `j.habimana@rpmusanze.ac.rw` / `supervisor123`
-- **Program Coordinator**: `program@rpmusanze.ac.rw` / `program123`
+- **HOD (System Manager)**: `hod@rpmusanze.ac.rw` / `hod123`

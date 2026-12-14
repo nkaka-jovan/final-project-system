@@ -4,8 +4,8 @@ const { pool, getOptionsWithDepartments } = require('../config/db');
 
 const router = express.Router();
 
-const PROGRAM_EMAIL = process.env.PROGRAM_EMAIL || 'program@rpmusanze.ac.rw';
-const PROGRAM_PASSWORD = process.env.PROGRAM_PASSWORD || 'program123';
+const HOD_EMAIL = process.env.HOD_EMAIL || process.env.PROGRAM_EMAIL || 'hod@rpmusanze.ac.rw';
+const HOD_PASSWORD = process.env.HOD_PASSWORD || process.env.PROGRAM_PASSWORD || 'hod123';
 
 // Home / Portal Landing Page
 router.get('/', (req, res) => {
@@ -121,7 +121,7 @@ router.get('/login', (req, res) => {
   });
 });
 
-// Handle Login for Student, Supervisor, or Program Coordinator
+// Handle Login for Student, Supervisor, or HOD
 router.post('/login', async (req, res, next) => {
   try {
     const role = req.body.role || 'student';
@@ -180,20 +180,20 @@ router.post('/login', async (req, res, next) => {
       return res.redirect('/supervisor/dashboard');
     }
 
-    if (role === 'program') {
-      const email = (req.body.ProgramEmail || '').trim().toLowerCase();
+    if (role === 'hod' || role === 'program') {
+      const email = (req.body.HodEmail || req.body.ProgramEmail || '').trim().toLowerCase();
       const password = req.body.Password || '';
 
-      if (email !== PROGRAM_EMAIL.toLowerCase() || password !== PROGRAM_PASSWORD) {
-        req.session.flash = { type: 'danger', message: 'Invalid Program Coordinator credentials.' };
-        return res.redirect('/login?role=program');
+      if (email !== HOD_EMAIL.toLowerCase() || password !== HOD_PASSWORD) {
+        req.session.flash = { type: 'danger', message: 'Invalid HOD credentials.' };
+        return res.redirect('/login?role=hod');
       }
 
       req.session.user = {
-        role: 'Program',
-        id: PROGRAM_EMAIL,
-        name: 'Program Coordinator',
-        email: PROGRAM_EMAIL,
+        role: 'HOD',
+        id: HOD_EMAIL,
+        name: 'Head of Department',
+        email: HOD_EMAIL,
       };
       return res.redirect('/program/dashboard');
     }

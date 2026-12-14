@@ -5,9 +5,9 @@ const { findSimilarProjects } = require('../utils/similarity');
 
 const router = express.Router();
 
-router.use(requireRole('Program'));
+router.use(requireRole('HOD', 'Program'));
 
-// Program Coordinator Dashboard
+// HOD System Management Dashboard
 router.get('/dashboard', async (req, res, next) => {
   try {
     const [projects] = await pool.query(`
@@ -40,7 +40,7 @@ router.get('/dashboard', async (req, res, next) => {
     });
 
     res.render('program/dashboard', {
-      title: 'Program Coordinator | RP FYP Portal',
+      title: 'HOD System Management | RP FYP Portal',
       projects: enrichedProjects,
       supervisors,
     });
@@ -76,11 +76,11 @@ router.post('/projects/:code/approve', async (req, res, next) => {
 
     await pool.query(
       `INSERT INTO ProjectInteraction (ProjectCode, SenderRole, SenderId, SenderName, Message)
-       VALUES (?, 'Program', ?, 'Program Coordinator', ?)`,
+       VALUES (?, 'Program', ?, 'Head of Department (HOD)', ?)`,
       [
         projectCode,
         req.session.user.id,
-        `Project approved by Program and assigned to supervisor (${supervisorEmail}).`,
+        `Project approved by HOD and assigned to supervisor (${supervisorEmail}).`,
       ]
     );
 
@@ -106,7 +106,7 @@ router.post('/projects/:code/reject', async (req, res, next) => {
 
     await pool.query(
       `INSERT INTO ProjectInteraction (ProjectCode, SenderRole, SenderId, SenderName, Message)
-       VALUES (?, 'Program', ?, 'Program Coordinator', ?)`,
+       VALUES (?, 'Program', ?, 'Head of Department (HOD)', ?)`,
       [projectCode, req.session.user.id, `Proposal Rejected: ${reason}`]
     );
 

@@ -1,6 +1,6 @@
 /**
  * Role-based route protection middleware.
- * Supports: 'Student', 'Supervisor', and 'Program'
+ * Supports: 'Student', 'Supervisor', and 'HOD' (or legacy 'Program')
  */
 function requireRole(...allowedRoles) {
   return (req, res, next) => {
